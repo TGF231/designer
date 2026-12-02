@@ -1,0 +1,77 @@
+/* Designer: só o que a interface do editor precisa. O visual dos cartões, da grade e dos
+   temas vem do próprio site (site.css), carregado por designer.mjs, para a prévia ser fiel. */
+
+body.dz-carregando { visibility: hidden; }
+
+.dz-topo {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 20px; border-bottom: 1px solid var(--borda); background: var(--fundo);
+}
+.dz-marca { font: 800 18px/1 var(--fonte-titulo); letter-spacing: -0.04em; }
+.dz-sujo { font-size: 12px; color: var(--cor-texto); border: 1px solid var(--cor-texto); border-radius: 999px; padding: 3px 10px; }
+.dz-estado { margin: 0; flex: 1 1 240px; font-size: 13px; color: var(--texto-2); min-height: 1.2em; }
+.dz-estado a { color: var(--cor-texto); }
+.dz-estado.dz-erro-msg { color: #ff8a80; }
+[data-theme="claro"] .dz-estado.dz-erro-msg { color: #b3261e; }
+.dz-acoes { display: flex; gap: 8px; margin-left: auto; }
+
+.dz-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto);
+  font: 600 13px/1 var(--fonte); cursor: pointer; box-shadow: var(--elevacao);
+}
+.dz-btn:hover:not(:disabled) { border-color: var(--borda-forte); }
+.dz-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.dz-btn--primario { background: var(--cor); border-color: var(--cor); color: #fff; }
+.dz-btn--primario:hover:not(:disabled) { background: var(--cor-forte); border-color: var(--cor-forte); }
+.dz-btn--perigo { color: #ff8a80; }
+[data-theme="claro"] .dz-btn--perigo { color: #b3261e; }
+.dz-btn--icone { width: 40px; padding: 0; }
+.dz-btn:focus-visible, .dz-campo input:focus-visible, .dz-campo textarea:focus-visible, .dz-campo select:focus-visible,
+.cartao:focus-visible { outline: 2px solid var(--cor-texto); outline-offset: 2px; }
+
+.dz { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; padding: 20px; max-width: 1640px; margin: 0 auto; align-items: start; }
+.dz-tela { min-width: 0; padding: clamp(14px, 2vw, 26px); border: 1px dashed var(--borda-forte); border-radius: var(--raio); }
+.dz-dica { margin: 14px 0 0; font-size: 12px; color: var(--texto-3); }
+.dz-dica kbd { font: 500 11px var(--fonte-mono); border: 1px solid var(--borda-forte); border-radius: 4px; padding: 1px 5px; }
+
+/* Prévia: os links não navegam; o clique seleciona o cartão. */
+.dz-grade a { pointer-events: none; }
+.dz-grade .cartao { cursor: grab; }
+.dz-grade .cartao:hover { transform: none; }
+.dz-grade .cartao.dz-sel { outline: 2px solid var(--cor-texto); outline-offset: 3px; }
+.dz-grade .cartao.dz-oculto { opacity: 0.4; border-style: dashed; }
+.dz-grade .cartao.dz-arrasta { opacity: 0.35; }
+.dz-grade .cartao.dz-antes { box-shadow: -6px 0 0 -2px var(--cor-texto); }
+.dz-grade .cartao.dz-depois { box-shadow: 6px 0 0 -2px var(--cor-texto); }
+
+.dz-painel { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 88px); overflow-y: auto; }
+.dz-grupo { padding: 16px; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie); display: flex; flex-direction: column; gap: 12px; }
+.dz-grupo[hidden] { display: none; }
+.dz-grupo h2 { margin: 0; font: 600 12px/1 var(--fonte); letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-2); }
+.dz-tipo { color: var(--cor-texto); letter-spacing: 0.06em; }
+.dz-campo { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--texto-2); }
+.dz-campo[hidden], .dz-check[hidden] { display: none; }
+.dz-campo input:not([type="color"]), .dz-campo textarea, .dz-campo select {
+  min-height: 40px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--borda-forte);
+  background: var(--fundo); color: var(--texto); font: 14px/1.3 var(--fonte); resize: vertical;
+}
+.dz-campo input[type="color"] { width: 56px; height: 40px; padding: 2px; border: 1px solid var(--borda-forte); border-radius: 8px; background: var(--fundo); cursor: pointer; }
+.dz-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--texto); min-height: 32px; }
+.dz-check input { width: 18px; height: 18px; accent-color: var(--cor); }
+.dz-linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dz-envio { align-self: flex-start; }
+
+.dz-dialogo { max-width: 440px; width: calc(100% - 32px); padding: 24px; border: 1px solid var(--borda-forte); border-radius: var(--raio); background: var(--superficie); color: var(--texto); }
+.dz-dialogo::backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: blur(4px); }
+.dz-dialogo h2 { margin: 0 0 8px; font: 700 20px/1.1 var(--fonte-titulo); }
+.dz-dialogo p { margin: 0 0 14px; font-size: 14px; color: var(--texto-2); }
+.dz-dialogo code { font: 13px var(--fonte-mono); }
+.dz-dialogo .dz-btn { margin-top: 6px; }
+.dz-erro { color: #ff8a80; min-height: 1.2em; font-size: 13px; }
+[data-theme="claro"] .dz-erro { color: #b3261e; }
+
+@media (max-width: 900px) {
+  .dz { grid-template-columns: 1fr; }
+  .dz-painel { position: static; max-height: none; }
+}

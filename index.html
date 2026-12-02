@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Designer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237d0e0e'/%3E%3Cpath d='M9 9h6v6H9zM17 9h6v6h-6zM9 17h14v6H9z' fill='%23fff'/%3E%3C/svg%3E">
+<script>try { var t = localStorage.getItem("tema"); if (t === "claro" || t === "escuro") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="designer.css">
+</head>
+<body class="dz-carregando">
+
+<header class="dz-topo">
+  <strong class="dz-marca">Designer</strong>
+  <span class="dz-sujo" id="sujo" hidden>Alterações não salvas</span>
+  <p class="dz-estado" id="estado" role="status" aria-live="polite"></p>
+  <div class="dz-acoes">
+    <button type="button" class="dz-btn dz-btn--icone" id="b-tema" aria-label="Alternar entre tema claro e escuro" title="Tema da prévia">◐</button>
+    <button type="button" class="dz-btn" id="b-descartar" disabled>Descartar</button>
+    <button type="button" class="dz-btn dz-btn--primario" id="b-salvar" disabled>Salvar</button>
+    <button type="button" class="dz-btn" id="b-sair">Sair</button>
+  </div>
+</header>
+
+<main class="dz">
+  <section class="dz-tela" aria-label="Prévia da página inicial">
+    <div class="hub__corpo">
+      <header class="hub__cabeca">
+        <h1 class="hub__titulo"><span id="v-nome"></span><span class="ponto">.</span></h1>
+        <p class="hub__papel" id="v-papel"></p>
+      </header>
+      <div class="hub__grade dz-grade" id="grade"></div>
+    </div>
+    <p class="dz-dica">Clique num cartão para editar. Arraste para reordenar, ou use <kbd>Alt</kbd> + setas com o cartão em foco.</p>
+  </section>
+
+  <aside class="dz-painel" aria-label="Propriedades">
+    <section class="dz-grupo" aria-labelledby="t-pagina">
+      <h2 id="t-pagina">Página</h2>
+      <label class="dz-campo">Nome <input id="f-nome" maxlength="60" autocomplete="off"></label>
+      <label class="dz-campo">Papel <input id="f-papel" maxlength="100" autocomplete="off"></label>
+      <div class="dz-campo">
+        <label for="f-acento">Cor de destaque</label>
+        <div class="dz-linha">
+          <input type="color" id="f-acento" value="#7d0e0e">
+          <button type="button" class="dz-btn" id="b-acento-padrao">Padrão</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dz-grupo" aria-labelledby="t-novo">
+      <h2 id="t-novo">Adicionar cartão</h2>
+      <div class="dz-linha">
+        <button type="button" class="dz-btn" data-novo="link">Link</button>
+        <button type="button" class="dz-btn" data-novo="imagem">Imagem</button>
+        <button type="button" class="dz-btn" data-novo="texto">Texto</button>
+      </div>
+    </section>
+
+    <section class="dz-grupo" id="p-cartao" aria-labelledby="t-cartao" hidden>
+      <h2 id="t-cartao">Cartão <span class="dz-tipo" id="c-tipo"></span></h2>
+      <label class="dz-campo">Título <input id="f-titulo" maxlength="80" autocomplete="off"></label>
+      <label class="dz-campo">Texto <textarea id="f-texto" rows="3" maxlength="400"></textarea></label>
+      <label class="dz-campo" id="l-rotulo">Rótulo do botão <input id="f-rotulo" maxlength="40" autocomplete="off"></label>
+      <label class="dz-campo" id="l-href">Link <input id="f-href" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+      <div class="dz-campo" id="l-imagem">
+        <label for="f-imagem">Imagem (endereço)</label>
+        <input id="f-imagem" type="url" inputmode="url" placeholder="https://… ou envie um arquivo" autocomplete="off">
+        <label class="dz-btn dz-envio">Enviar arquivo <input type="file" id="f-arquivo" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/svg+xml" hidden></label>
+      </div>
+      <label class="dz-campo">Tamanho
+        <select id="f-tamanho">
+          <option value="1x1">1×1 · pequeno</option>
+          <option value="2x1">2×1 · largo</option>
+          <option value="1x2">1×2 · alto</option>
+          <option value="2x2">2×2 · destaque</option>
+          <option value="4x1">4×1 · linha inteira</option>
+        </select>
+      </label>
+      <label class="dz-check"><input type="checkbox" id="f-visivel"> Visível na página</label>
+      <div class="dz-linha">
+        <button type="button" class="dz-btn" id="b-antes">← Antes</button>
+        <button type="button" class="dz-btn" id="b-depois">Depois →</button>
+      </div>
+      <div class="dz-linha">
+        <button type="button" class="dz-btn" id="b-restaurar">Restaurar padrão</button>
+        <button type="button" class="dz-btn dz-btn--perigo" id="b-remover">Remover</button>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<dialog id="entrar" class="dz-dialogo" aria-labelledby="t-entrar">
+  <form method="dialog" id="form-entrar" autocomplete="off">
+    <h2 id="t-entrar">Acesso restrito</h2>
+    <p>Cole um token do GitHub com permissão de escrita em <code>TGF231.github.io</code> (Contents: read and write). Ele fica só neste aparelho.</p>
+    <label class="dz-campo">Token <input type="password" id="f-token" required autocomplete="off" spellcheck="false"></label>
+    <label class="dz-check"><input type="checkbox" id="f-lembrar"> Lembrar neste aparelho</label>
+    <p class="dz-erro" id="erro-entrar" role="alert"></p>
+    <button type="submit" class="dz-btn dz-btn--primario" id="b-entrar">Entrar</button>
+  </form>
+</dialog>
+
+<script type="module" src="designer.mjs"></script>
+</body>
+</html>
