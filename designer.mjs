@@ -230,6 +230,9 @@ function abrirPainel() {
   $("f-imagem").value = it.imagem ?? "";
   $("f-tamanho").value = it.tamanho || "1x1";
   $("f-visivel").checked = !it.oculto;
+  $("f-destaque").checked = Boolean(it.destaque);
+  $("f-cheio").checked = Boolean(it.preenchido);
+  $("f-cor").value = it.cor || acento || "#7d0e0e";
   $("l-rotulo").hidden = !["projeto", "downloads", "notas", "link"].includes(tipo);
   $("l-href").hidden = !["link", "imagem"].includes(tipo);
   $("l-imagem").hidden = tipo !== "imagem";
@@ -276,12 +279,22 @@ ligar("f-rotulo", comPadrao("rotulo"));
 ligar("f-href", (it, el) => (it.href = el.value.trim()));
 ligar("f-imagem", (it, el) => (it.imagem = el.value.trim()));
 ligar("f-tamanho", (it, el) => (it.tamanho = el.value), "change");
+ligar("f-destaque", (it, el) => (it.destaque = el.checked), "change");
+ligar("f-cheio", (it, el) => (it.preenchido = el.checked), "change");
+ligar("f-cor", (it, el) => (it.cor = el.value));
+$("b-cor-padrao").onclick = () => {
+  const it = selecionado();
+  if (!it) return;
+  it.cor = undefined;
+  abrirPainel();
+  alterado();
+};
 ligar("f-visivel", (it, el) => (it.oculto = !el.checked), "change");
 
 $("b-restaurar").onclick = () => {
   const it = selecionado();
   if (!it?.padrao) return;
-  Object.assign(it, it.padrao, { oculto: false });
+  Object.assign(it, it.padrao, { oculto: false, preenchido: false, cor: undefined });
   abrirPainel();
   alterado();
 };
